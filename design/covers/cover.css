@@ -1,0 +1,88 @@
+/* Shared styles for the cover designs. Each cover is a 1600 × 1600 stage. */
+@font-face {
+  font-family: 'Syne';
+  font-weight: 800;
+  src: url('/node_modules/@fontsource/syne/files/syne-latin-800-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-weight: 600;
+  src: url('/node_modules/@fontsource/manrope/files/manrope-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  src: url('/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2');
+}
+
+:root {
+  --forest-deep: #17241c;
+  --copper: #b66a45;
+  --copper-light: #d9926c;
+  --cream: #f1ebdd;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  width: 1600px;
+  height: 1600px;
+  overflow: hidden;
+  background: #000;
+}
+.stage {
+  position: relative;
+  width: 1600px;
+  height: 1600px;
+  overflow: hidden;
+  color: var(--cream);
+}
+
+/* Header: stamp + artist */
+.head {
+  position: absolute;
+  left: 100px;
+  top: 96px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.stamp {
+  height: 128px;
+  aspect-ratio: 359 / 640;
+  background: currentColor;
+  -webkit-mask: url('/assets/icons/logo-mask.png') center / contain no-repeat;
+  mask: url('/assets/icons/logo-mask.png') center / contain no-repeat;
+}
+.label {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: 27px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  line-height: 1.7;
+}
+.label small {
+  display: block;
+  font-size: 21px;
+  opacity: 0.62;
+}
+
+.lyric {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  line-height: 1.12;
+}
+
+/* Paper grain, same idea as the site */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Levels To This — cover</title>
+    <link rel="stylesheet" href="cover.css" />
+    <style>
+      .stage {
+        background:
+          radial-gradient(900px 700px at 100% 0%, rgb(182 106 69 / 0.2), transparent 70%),
+          #0b100d;
+      }
+      /* The LEVEL UP / EXP bar, cropped from the photo and kept pixel-sharp. */
+      .pixel {
+        position: absolute;
+        left: 100px;
+        top: 318px;
+        width: 1400px;
+        height: 500px;
+        overflow: hidden;
+        mix-blend-mode: screen;
+      }
+      .pixel i {
+        position: absolute;
+        inset: 0;
+        background: url('level-up.jpg') no-repeat;
+        /* photo is 736 px wide; crop x 100–636, y 398–590, scaled ×2.612 */
+        background-size: 1922px auto;
+        background-position: -261px -1040px;
+        image-rendering: pixelated;
+        filter: contrast(4);
+      }
+      .pixel b {
+        position: absolute;
+        inset: 0;
+        background: var(--cream);
+        mix-blend-mode: multiply;
+      }
+      .lyric {
+        position: absolute;
+        left: 100px;
+        top: 880px;
+        width: 1180px;
+        font-size: 74px;
+      }
+      .lyric span {
+        color: var(--copper-light);
+      }
+      /* Pixel staircase: one level at a time. */
+      .steps {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 640px;
+        height: 300px;
+      }
+      .title {
+        position: absolute;
+        left: 92px;
+        bottom: 92px;
+        font-family: 'Syne', sans-serif;
+        font-weight: 800;
+        font-size: 196px;
+        line-height: 0.86;
+        letter-spacing: -0.045em;
+        text-transform: uppercase;
+      }
+      .title span {
+        color: var(--copper-light);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <svg class="steps" viewBox="0 0 640 300" aria-hidden="true">
+        <path
+          d="M0 262 H128 V206 H256 V150 H384 V94 H512 V38 H640"
+          fill="none"
+          stroke="#b66a45"
+          stroke-width="5"
+        />
+      </svg>
+
+      <div class="head">
+        <div class="stamp"></div>
+        <p class="label">Phantom<small>Unreleased single</small></p>
+      </div>
+
+      <div class="pixel"><i></i><b></b></div>
+
+      <p class="lyric">
+        <span>&ldquo;</span>Ain&rsquo;t got room for complacency,<br />but I&rsquo;ll count these wins.<span>&rdquo;</span>
+      </p>
+
+      <h1 class="title">Levels<br />to this<span>.</span></h1>
+
+      <div class="grain"></div>
+    </div>
+    <script>
+      if (location.search.includes('p')) document.documentElement.style.zoom = '0.42'
+    </script>
+  </body>
+</html>

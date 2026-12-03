@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DAYFLOW — Productivity Dashboard</title>
+    <meta
+      name="description"
+      content="DAYFLOW is a calm productivity dashboard: plan your day, set priorities, run focus sessions with a Pomodoro timer and watch your progress fill in."
+    />
+    <meta name="theme-color" content="#090d0a" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230d2f1e'/%3E%3Cpath d='M32 10c11 0 21 7 22 20s-8 24-21 24S10 46 10 33 21 10 32 10z' fill='%23ff6a1f'/%3E%3Cpath d='M17 37c6-7 11 5 17-2s8-6 13-3' fill='none' stroke='%230d2f1e' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <script>
+      // Set the theme before first paint to avoid a flash.
+      ;(function () {
+        try {
+          var t = null
+          var m = /[?&]theme=(light|dark)/.exec(location.hash)
+          if (m) t = m[1]
+          if (!t) {
+            var raw = localStorage.getItem('dayflow:v1')
+            var pref = raw ? JSON.parse(raw).theme : 'system'
+            if (pref === 'light' || pref === 'dark') t = pref
+          }
+          if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+          document.documentElement.dataset.theme = t
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+    <script type="module" crossorigin src="./assets/index-DU5dLlr7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CWeUnyAb.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>DAYFLOW needs JavaScript to run. Designed &amp; built by Phantom Artz.</noscript>
+  </body>
+</html>

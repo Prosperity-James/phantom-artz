@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Phantom Artz brand texture</title>
+    <style>
+      * { margin: 0; box-sizing: border-box; }
+      html, body { overflow: hidden; background: #f1ebdd; }
+      svg { display: block; }
+    </style>
+  </head>
+  <body>
+    <svg id="art" xmlns="http://www.w3.org/2000/svg"></svg>
+    <script>
+      // Brand palette — every colour is used.
+      const C = {
+        cream: '#F1EBDD', paper: '#E9E0CC', forest: '#263A2E', deep: '#17241C',
+        earth: '#79543A', copper: '#B66A45', copperLight: '#D9926C', black: '#0A0A08',
+      }
+      const q = new URLSearchParams(location.search)
+      const W = +(q.get('w') || 2048), H = +(q.get('h') || 2048)
+      const seed0 = +(q.get('seed') || 7)
+
+      // Seeded random so the texture renders the same every time.
+      let s = seed0 >>> 0
+      const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296)
+
+      // Organic closed blob: points round an ellipse with wobbling radius, smoothed into curves.
+      function blob(cx, cy, rx, ry, wobble = 0.18, n = 9, rot = 0) {
+        const pts = []
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2 + rot
+          const k = 1 + (rnd() * 2 - 1) * wobble
+          pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k])
+        }
+        let d = ''
+        for (let i = 0; i < n; i++) {
+          const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n]
+          if (i === 0) d += `M${p1[0].toFixed(1)},${p1[1].toFixed(1)}`
+          const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]
+          const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]
+          d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`
+        }
+        return d + 'Z'
+      }
+
+      // All layout is designed on a 2000×2000 board and scaled/cropped to the output size.
+      const V = 2000
+      const arch = (x, y, w, h) => `M${x},${y + h} V${y + w / 2} A${w / 2},${w / 2} 0 0 1 ${x + w},${y + w / 2} V${y + h}`
+
+      let halftone = ''
+      for (let y = 0; y < 26; y++) for (let x = 0; x < 26; x++) {
+        const r = 2 + 9 * Math.max(0, 1 - Math.hypot(x - 13, y - 13) / 14)
+        halftone += `<circle cx="${1180 + x * 30}" cy="${150 + y * 30}" r="${r.toFixed(1)}"/>`
+      }
+
+      let stamps = ''
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 13; x++) {
+        stamps += `<use href="#stamp" x="${-60 + x * 104 + (y % 2) * 52}" y="${760 + y * 160}" width="56" height="100"/>`
+      }
+
+      let specks = ''
+      for (let i = 0; i < 260; i++) {
+        const col = [C.black, C.earth, C.copper, C.deep][Math.floor(rnd() * 4)]
+        specks += `<circle cx="${(rnd() * V).toFixed(0)}" cy="${(rnd() * V).toFixed(0)}" r="${(0.8 + rnd() * 3.2).toFixed(1)}" fill="${col}" opacity="${(0.25 + rnd() * 0.5).toFixed(2)}"/>`
+      }
+
+      document.getElementById('art').setAttribute('width', W)
+      document.getElementById('art').setAttribute('height', H)
+      document.getElementById('art').setAttribute('viewBox', `0 0 ${V} ${V}`)
+      document.getElementById('art').setAttribute('preserveAspectRatio', 'xMidYMid slice')
+      document.getElementById('art').innerHTML = `
+        <defs>
+          <!-- Torn-paper edge: shake every edge with noise -->
+          <filter id="torn" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="${seed0}" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+          </filter>
+          <!-- Paper fibres for the cream ground -->
+          <filter id="paperGrain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="11"/>
+            <feColorMatrix values="0 0 0 0 0.47  0 0 0 0 0.33  0 0 0 0 0.23  0 0 0 0.55 0"/>
+          </filter>
+          <!-- Fine film grain over everything -->
+          <filter id="grain">
+            <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="5"/>
+            <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0"/>
+          </filter>
+          <!-- Mottled ink inside the dark shapes -->
+          <filter id="mottle">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="9"/>
+            <feColorMatrix values="0 0 0 0 0.94  0 0 0 0 0.92  0 0 0 0 0.87  0 0 0 0.16 0"/>
+          </filter>
+          <mask id="stampMask" maskUnits="userSpaceOnUse"><image href="stamp.png" x="0" y="0" width="56" height="100"/></mask>
+          <symbol id="stamp" viewBox="0 0 56 100"><rect width="56" height="100" fill="${C.cream}" mask="url(#stampMask)"/></symbol>
+          <clipPath id="forestClip"><path id="forestShape" d="${blob(520, 1420, 760, 640, 0.16, 10, 0.3)}"/></clipPath>
+        </defs>
+
+        <!-- Ground: warm cream paper -->
+        <rect width="${V}" height="${V}" fill="${C.cream}"/>
+        <rect width="${V}" height="${V}" filter="url(#paperGrain)" opacity="0.55"/>
+
+        <!-- Earth-brown torn shape, top left -->
+        <path d="${blob(330, 380, 560, 430, 0.2, 9, 0.6)}" fill="${C.earth}" filter="url(#torn)"/>
+
+        <!-- Copper-light halftone field, top right -->
+        <g fill="${C.copperLight}" opacity="0.85">${halftone}</g>
+
+        <!-- Deep forest band sweeping across the middle -->
+        <path d="M-80,980 C380,820 760,1100 1180,930 S1820,760 2100,880 L2100,1240 C1700,1140 1360,1330 920,1250 S240,1120 -80,1300 Z" fill="${C.deep}" filter="url(#torn)"/>
+
+        <!-- Forest blob, bottom left, with a field of faint PA stamps inside -->
+        <g filter="url(#torn)">
+          <use href="#forestShape" fill="${C.forest}"/>
+        </g>
+        <g clip-path="url(#forestClip)" opacity="0.08">${stamps}</g>
+
+        <!-- Copper moon with a darker crescent -->
+        <circle cx="1390" cy="760" r="330" fill="${C.copper}" filter="url(#rough)"/>
+        <path d="M1390,430 A330,330 0 0 1 1390,1090 A250,330 0 0 0 1390,430 Z" fill="${C.earth}" opacity="0.45"/>
+
+        <!-- Black ink blob and copper-light pebble -->
+        <path d="${blob(1640, 1560, 300, 260, 0.22, 8, 1.1)}" fill="${C.black}" filter="url(#torn)"/>
+        <path d="${blob(1250, 1730, 150, 120, 0.2, 7, 0.4)}" fill="${C.copperLight}" filter="url(#torn)"/>
+        <path d="${blob(1760, 300, 120, 150, 0.25, 7, 0.2)}" fill="${C.forest}" filter="url(#torn)"/>
+
+        <!-- Mottled ink over everything dark -->
+        <rect width="${V}" height="${V}" filter="url(#mottle)" style="mix-blend-mode:overlay"/>
+
+        <!-- Line work: arches and an orbit -->
+        <g fill="none" stroke-linecap="round" filter="url(#rough)">
+          <path d="${arch(980, 520, 420, 860)}" stroke="${C.cream}" stroke-width="5" opacity="0.9"/>
+          <path d="${arch(1040, 600, 300, 780)}" stroke="${C.copperLight}" stroke-width="3" opacity="0.9"/>
+          <path d="${arch(180, 140, 300, 520)}" stroke="${C.cream}" stroke-width="4" opacity="0.75"/>
+          <ellipse cx="1390" cy="780" rx="560" ry="170" transform="rotate(-16 1390 780)" stroke="${C.black}" stroke-width="3" opacity="0.6"/>
+          <path d="M120,1880 C520,1760 900,1960 1300,1840 S1900,1720 2000,1800" stroke="${C.copper}" stroke-width="6" opacity="0.8"/>
+          <path d="M120,1920 C520,1800 900,2000 1300,1880 S1900,1760 2000,1840" stroke="${C.cream}" stroke-width="3" opacity="0.6"/>
+        </g>
+
+        <!-- One large PA stamp pressed onto the black blob -->
+        <use href="#stamp" x="1560" y="1410" width="150" height="268" transform="rotate(-8 1635 1544)" opacity="0.92"/>
+
+        <!-- Specks of ink and film grain -->
+        <g>${specks}</g>
+        <rect width="${V}" height="${V}" filter="url(#grain)" opacity="0.13" style="mix-blend-mode:overlay"/>
+      `
+    </script>
+  </body>
+</html>
