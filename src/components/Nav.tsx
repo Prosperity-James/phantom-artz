@@ -21,16 +21,30 @@ export function Nav({ ready }: { ready: boolean }) {
   // So: jump instantly while the menu still covers the screen, close the menu
   // to reveal the section, then re-align once late content has settled.
   const go = useCallback((e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    const el = document.getElementById(id)
+    if (!el) return // fall back to the plain #link
     e.preventDefault()
-    const jump = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' })
+    const root = document.documentElement
+    // Release the scroll lock *before* moving: some browsers (Brave, older
+    // Android WebViews) cancel a scroll that is running when overflow changes.
+    document.body.style.overflow = ''
+    document.body.style.paddingRight = ''
+    const offBy = () => el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0)
+    const jump = () => {
+      if (Math.abs(offBy()) <= 8) return
+      const y = window.scrollY + offBy()
+      root.style.scrollBehavior = 'auto' // the CSS default is smooth; jumps must be instant
+      window.scrollTo(0, y)
+      if (Math.abs(offBy()) > 8) root.scrollTop = y // some engines scroll <html> directly
+      if (Math.abs(offBy()) > 8) document.body.scrollTop = y // …and a few scroll <body>
+      root.style.scrollBehavior = ''
+    }
     jump()
     history.replaceState(null, '', `#${id}`)
     setOpen(false)
-    window.setTimeout(jump, 120)
-    window.setTimeout(() => {
-      const el = document.getElementById(id)
-      if (el && Math.abs(el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop || '0')) > 8) jump()
-    }, 900)
+    // Re-align after the menu has gone and late images have shifted the layout.
+    window.setTimeout(jump, 150)
+    window.setTimeout(jump, 900)
   }, [])
   // Dark ink over cream sections; cream over green ones (and over the open copper menu).
   const onLight = useLightUnderHeader() && !open
@@ -50,7 +64,8 @@ export function Nav({ ready }: { ready: boolean }) {
   return (
     <>
       <motion.header
-        className="fixed inset-x-0 top-0 z-50"
+        /* Above the mobile menu (z-65) so the close button stays tappable while it is open. */
+        className="fixed inset-x-0 top-0 z-[70]"
         initial={{ y: -100, opacity: 0 }}
         animate={ready ? { y: hidden ? -100 : 0, opacity: 1 } : undefined}
         transition={{ duration: 0.7, ease: ease.expo, delay: ready && !scrolled ? 0.5 : 0 }}
