@@ -68,6 +68,7 @@ export const projects: Project[] = [
       { src: 'assets/projects/art-vault-artist.jpg', caption: 'Artist page' },
     ],
     liveUrl: 'projects/art-vault/index.html',
+    sourceUrl: 'https://github.com/Prosperity-James/art-vault',
   },
   {
     id: 'dayflow',
@@ -90,6 +91,7 @@ export const projects: Project[] = [
       { src: 'assets/projects/dayflow-insights.jpg', caption: 'Insights' },
     ],
     liveUrl: 'projects/dayflow/index.html',
+    sourceUrl: 'https://github.com/Prosperity-James/dayflow',
   },
   {
     id: 'sonora',
@@ -112,6 +114,7 @@ export const projects: Project[] = [
       { src: 'assets/projects/sonora-library.jpg', caption: 'Library' },
     ],
     liveUrl: 'projects/sonora/index.html',
+    sourceUrl: 'https://github.com/Prosperity-James/sonora',
   },
   {
     id: 'lorekeep',
@@ -134,5 +137,6 @@ export const projects: Project[] = [
       { src: 'assets/projects/lorekeep-story.jpg', caption: 'Issue #1' },
     ],
     liveUrl: 'projects/lorekeep/index.html',
+    sourceUrl: 'https://github.com/Prosperity-James/lorekeep',
   },
 ]
