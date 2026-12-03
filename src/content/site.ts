@@ -30,8 +30,8 @@ export const site = {
     tel: (import.meta.env.VITE_PHONE_TEL as string | undefined) ?? '', // international format, for tap-to-call
   },
   instagram: {
-    handle: '@phantom_artz1',
-    url: 'https://instagram.com/phantom_artz1',
+    handle: '@phantom__artz1',
+    url: 'https://instagram.com/phantom__artz1',
   },
   tiktok: {
     handle: '@phan_tomartz',

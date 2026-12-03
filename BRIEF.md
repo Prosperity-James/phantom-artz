@@ -37,7 +37,7 @@ The site should feel like an independent creative studio: editorial, earthy, exp
 - **Tagline:** Where creativity comes to life.
 - **Hero line:** One mind. Multiple expressions. Endless possibilities.
 - **Intro:** I'm Phantom — an artist, musician, storyteller and developer exploring the intersection of creativity and technology.
-- **Instagram:** @phantom_artz1 → https://instagram.com/phantom_artz1
+- **Instagram:** @phantom__artz1 → https://instagram.com/phantom__artz1
 - **Email:** placeholder, set in one config file
 
 ### 2.1 Colour tokens
