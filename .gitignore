@@ -23,7 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 
-# Unreleased songs stay off GitHub (the player shows "Audio file not added yet" without them)
+# Full unreleased songs stay off GitHub; the site uses the 30-second *-preview.m4a files instead
 public/assets/music/just-like-that.m4a
 public/assets/music/levels-to-this.m4a
 

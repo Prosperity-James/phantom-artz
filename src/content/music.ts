@@ -23,7 +23,7 @@ export interface Track {
 
 export const album = {
   title: 'Singles',
-  subtitle: 'Released tracks stream from YouTube. Unreleased tracks play here on the site.',
+  subtitle: 'Released tracks stream from YouTube. Unreleased tracks play here as 30-second previews.',
   cover: '', // optional: 'assets/music/cover.jpg' — leave empty to use the generated vinyl
 }
 
@@ -31,6 +31,6 @@ export const tracks: Track[] = [
   { id: 't1', title: 'Too High To Care', note: 'Phantom · 2023', youtubeId: '9dAAJnvECIA' },
   { id: 't2', title: 'Need You Back', note: 'Octave feat. Phantom · 2026', youtubeId: '_N-0kYUUYJc' },
   { id: 't3', title: 'Flow', note: 'Octave feat. Phantom · 2022', youtubeId: 'Ys_cCtPrBWI' },
-  { id: 't4', title: 'Just Like That', note: 'Phantom · Unreleased', src: 'assets/music/just-like-that.m4a', cover: 'assets/music/just-like-that-cover.jpg' },
-  { id: 't5', title: 'Levels To This', note: 'Phantom · Unreleased', src: 'assets/music/levels-to-this.m4a', cover: 'assets/music/levels-to-this-cover.jpg' },
+  { id: 't4', title: 'Just Like That', note: 'Phantom · Unreleased · 30-second preview', src: 'assets/music/just-like-that-preview.m4a', cover: 'assets/music/just-like-that-cover.jpg' },
+  { id: 't5', title: 'Levels To This', note: 'Phantom · Unreleased · 30-second preview', src: 'assets/music/levels-to-this-preview.m4a', cover: 'assets/music/levels-to-this-cover.jpg' },
 ]
