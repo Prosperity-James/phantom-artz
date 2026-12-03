@@ -23,10 +23,14 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     background: var(--color-forest-deep);
+    /* Phones (iOS especially) ignore overflow on <body> alone, so wide decorations
+       let the page pan sideways. `clip` stops that without breaking sticky elements. */
+    overflow-x: hidden;
+    overflow-x: clip;
   }
   body {
     @apply bg-forest font-sans text-cream antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
   }
   ::selection {

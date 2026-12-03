@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useRef, useState, type MouseEvent } from 'react'
 import { navItems, site } from '../content/site'
 import { useActiveSection, useFocusTrap, useLightUnderHeader, useLockBody } from '../hooks'
 import { ease } from '../lib/motion'
@@ -15,6 +15,23 @@ export function Nav({ ready }: { ready: boolean }) {
   const { scrollY } = useScroll()
   const menuRef = useRef<HTMLDivElement>(null)
   const close = useCallback(() => setOpen(false), [])
+
+  // Mobile menu links. Phones can drop a hash jump made while the page is
+  // scroll-locked, and a long smooth scroll misses when images load on the way.
+  // So: jump instantly while the menu still covers the screen, close the menu
+  // to reveal the section, then re-align once late content has settled.
+  const go = useCallback((e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault()
+    const jump = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' })
+    jump()
+    history.replaceState(null, '', `#${id}`)
+    setOpen(false)
+    window.setTimeout(jump, 120)
+    window.setTimeout(() => {
+      const el = document.getElementById(id)
+      if (el && Math.abs(el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop || '0')) > 8) jump()
+    }, 900)
+  }, [])
   // Dark ink over cream sections; cream over green ones (and over the open copper menu).
   const onLight = useLightUnderHeader() && !open
 
@@ -24,7 +41,10 @@ export function Nav({ ready }: { ready: boolean }) {
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0
     setScrolled(y > 40)
-    setHidden(y > 600 && y > prev && !open)
+    // Hide-on-scroll is for wide screens only: on phones the header holds the menu
+    // button, and hiding it after a menu jump left people with no way to navigate.
+    const wide = window.matchMedia('(min-width: 768px)').matches
+    setHidden(wide && y > 600 && y > prev && !open)
   })
 
   return (
@@ -153,7 +173,7 @@ export function Nav({ ready }: { ready: boolean }) {
                   <li key={n.id} className="overflow-hidden">
                     <motion.a
                       href={`#${n.id}`}
-                      onClick={close}
+                      onClick={(e) => go(e, n.id)}
                       className="group flex items-baseline gap-4 py-1"
                       initial={{ y: '100%' }}
                       animate={{ y: 0 }}
@@ -161,7 +181,7 @@ export function Nav({ ready }: { ready: boolean }) {
                       transition={{ duration: 0.7, ease: ease.expo, delay: 0.2 + i * 0.06 }}
                     >
                       <span className="font-display text-xs font-bold text-forest">0{i + 1}</span>
-                      <span className="display text-[13vw] leading-[0.95] tracking-tight transition-transform duration-300 group-active:translate-x-2">
+                      <span className="display text-[min(11vw,4.5rem)] leading-[0.95] tracking-tight transition-transform duration-300 group-active:translate-x-2">
                         {n.label}
                       </span>
                     </motion.a>
